@@ -19,6 +19,7 @@ backend/htmlcov/
 backend/.env
 backend/.env.*
 backend/*.env
+!backend/.env.example
 
 # --- Frontend (Node) ---
 frontend/node_modules/
@@ -35,8 +36,10 @@ frontend/.cache/
 frontend/.env
 frontend/.env.*
 frontend/*.env
+!frontend/.env.example
 
 # --- Generic env files (fallback) ---
 .env
 .env.*
 *.env
+!.env.example

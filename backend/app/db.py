@@ -1,6 +1,7 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 from dotenv import load_dotenv
+from pgvector.psycopg2 import register_vector
 
 import os
 
@@ -15,11 +16,16 @@ if not DATABASE_URL:
 
 engine = create_engine(
     DATABASE_URL,
-    pool_size=5,          # max persistent connections
-    max_overflow=10,      # extra connections allowed under load
-    pool_pre_ping=True,   # drops stale connections automatically
-    echo=False,           # set True to log every SQL query (useful for debugging)
+    pool_size=5,          
+    max_overflow=10,      
+    pool_pre_ping=True,   
+    echo=False,           
 )
+
+
+@event.listens_for(engine, "connect")
+def register_pgvector(dbapi_connection, connection_record):
+    register_vector(dbapi_connection)
 
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
